@@ -93,7 +93,7 @@ It guides Claude Code, and you, through the whole making of a 3D product video: 
 | 2 | **The scenes** | for each one: 1 fps storyboard, then a preview at 24, 12 or 6 fps |
 | 3 | **Edit** | all scenes in one preview, with timings in `timings.json` |
 | 4 | **Graphics and text** | titles, callouts, dimensions and subtitles in [HyperFrames](https://github.com/heygen-com/hyperframes); in 9:16 it follows the Reels, Stories and TikTok safe zones, so the app interface never covers important text |
-| 5 | **Audio** | voice and music with [ElevenLabs](https://elevenlabs.io/mcp); sound effects from real recordings (Real SFX), Openverse SFX, Earshot or ElevenLabs; mix checked with Earshot; scenes fitted to the voice |
+| 5 | **Audio** | voice and music with [ElevenLabs](https://elevenlabs.io/mcp); sound effects from Openverse SFX first, then Earshot and Real SFX, ElevenLabs last; mix checked with Earshot; scenes fitted to the voice |
 | 6 | **Full review** | the complete draft video, for approval |
 | 7 | **Final render** | Cycles on Metal GPU, with a time estimate and a notification when done |
 | 8 | **Redo a part** | only the frames that changed |
@@ -202,14 +202,14 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
   claude plugin install earshot@earshot
   ```
 
-- **[Real SFX](https://github.com/Clipwing/skills/tree/main/skills/real-sfx)** (recommended): sound effects from real recordings in your own library, placed on the exact frame. *When:* phase 5, first choice if you have a sound library.
+- **[Real SFX](https://github.com/Clipwing/skills/tree/main/skills/real-sfx)** (recommended): sound effects from real recordings in your own library, placed on the exact frame. *When:* phase 5, when Openverse SFX has no fitting sound.
 
   ```bash
   git clone --depth 1 https://github.com/Clipwing/skills /tmp/clipwing
   cp -R /tmp/clipwing/skills/real-sfx ~/.claude/skills/
   ```
 
-- **[Openverse SFX](https://github.com/Varnan-Tech/opendirectory)** (recommended): free CC0/CC-BY sound effects from Openverse, with a credits file. *When:* phase 5.
+- **[Openverse SFX](https://github.com/Varnan-Tech/opendirectory)** (recommended): free CC0/CC-BY sound effects from Openverse, with a credits file. *When:* phase 5, first place to look.
 
   ```bash
   claude plugin marketplace add Varnan-Tech/opendirectory
@@ -337,7 +337,7 @@ Guida Claude Code, e te, in tutto il percorso di un video 3D di prodotto: macchi
 | 2 | **Le scene** | per ognuna: storyboard 1 fps, poi anteprima a 24, 12 o 6 fps |
 | 3 | **Montaggio** | tutte le scene in un'anteprima unica, con i tempi in `timings.json` |
 | 4 | **Grafiche e testo** | titoli, callout, misure e sottotitoli in [HyperFrames](https://github.com/heygen-com/hyperframes); nel 9:16 rispetta le zone sicure di Reels, Stories e TikTok, così l'interfaccia delle app non copre mai i testi importanti |
-| 5 | **Audio** | voce e musica con [ElevenLabs](https://elevenlabs.io/mcp); effetti da registrazioni vere (Real SFX), Openverse SFX, Earshot o ElevenLabs; mix controllato con Earshot; scene adattate alla voce |
+| 5 | **Audio** | voce e musica con [ElevenLabs](https://elevenlabs.io/mcp); effetti prima da Openverse SFX, poi Earshot e Real SFX, ElevenLabs per ultimo; mix controllato con Earshot; scene adattate alla voce |
 | 6 | **Visione d'insieme** | il video completo in bozza, da approvare |
 | 7 | **Render finale** | Cycles su GPU Metal, con stima dei tempi e notifica a fine render |
 | 8 | **Rifare un pezzo** | solo i frame cambiati |
@@ -448,14 +448,14 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
   claude plugin install earshot@earshot
   ```
 
-- **[Real SFX](https://github.com/Clipwing/skills/tree/main/skills/real-sfx)** (consigliata): effetti sonori da registrazioni vere della tua libreria, sul fotogramma esatto. *Quando:* fase 5, prima scelta se hai una libreria di suoni.
+- **[Real SFX](https://github.com/Clipwing/skills/tree/main/skills/real-sfx)** (consigliata): effetti sonori da registrazioni vere della tua libreria, sul fotogramma esatto. *Quando:* fase 5, se Openverse SFX non ha il suono giusto.
 
   ```bash
   git clone --depth 1 https://github.com/Clipwing/skills /tmp/clipwing
   cp -R /tmp/clipwing/skills/real-sfx ~/.claude/skills/
   ```
 
-- **[Openverse SFX](https://github.com/Varnan-Tech/opendirectory)** (consigliata): effetti sonori gratuiti CC0/CC-BY da Openverse, con il file dei crediti. *Quando:* fase 5.
+- **[Openverse SFX](https://github.com/Varnan-Tech/opendirectory)** (consigliata): effetti sonori gratuiti CC0/CC-BY da Openverse, con il file dei crediti. *Quando:* fase 5, il primo posto dove cercare.
 
   ```bash
   claude plugin marketplace add Varnan-Tech/opendirectory

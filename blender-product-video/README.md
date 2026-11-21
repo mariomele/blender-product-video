@@ -111,7 +111,7 @@ Con ElevenLabs, sempre previo ok per i crediti:
 
 - **Voce fuori campo:** scegli tra 2–3 voci proposte; viene generata scena per scena e le scene si allungano da sole per contenerla.
 - **Musica di sottofondo:** strumentale, con genere e mood a scelta. In alternativa può essere **composta sul video** stesso, seguendone il ritmo.
-- **Effetti sonori:** motore, scorrimento, clic, sportelli, whoosh sulle transizioni, sincronizzati ai movimenti. Fonti in ordine: registrazioni vere con la skill real-sfx, effetti liberi da Openverse con openverse-sfx, suoni fatti in locale con Earshot (senza crediti), ElevenLabs per il resto.
+- **Effetti sonori:** motore, scorrimento, clic, sportelli, whoosh sulle transizioni, sincronizzati ai movimenti. Fonti in ordine: prima effetti liberi da Openverse con openverse-sfx; se manca il suono giusto, Earshot (in locale) e le registrazioni vere della skill real-sfx, senza crediti; ElevenLabs per il resto.
 - **Controllo del mix con Earshot:** timeline, sync con i tagli e loudness misurati prima di mostrarti il video.
 - **Sottotitoli:** generati dal testo della voce, come file `.srt` o bruciati nel video per i social.
 
