@@ -743,7 +743,7 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opa
 <li class="phase rv" id="fase-4" style="--i:4"><span class="dot">4</span><div><h4><span lang="en">Graphics</span><span lang="it">Grafiche</span> <i class="k ok">OK</i></h4><p lang="en">Titles, callouts, dimensions and subtitles in HyperFrames, in your palette, with exact text.</p><p lang="it">Titoli, callout, misure e sottotitoli in HyperFrames, nella tua palette e con il testo esatto.</p></div>
 <div class="branches"><span class="br always"><i class="ph ph-device-mobile"></i><span><b lang="en">9:16: text inside the Reels, Stories and TikTok safe zones</b><b lang="it">9:16: testi dentro le zone sicure di Reels, Stories e TikTok</b><span class="t">safe_zone.sh</span></span></span></div></li>
 <li class="phase rv" style="--i:5"><span class="dot">5</span><div><h4>Audio</h4><p lang="en">Voice-over, music and effects; the scenes stretch to follow the voice.</p><p lang="it">Voce, musica ed effetti; le scene si allungano per seguire la voce.</p></div>
-<div class="branches"><span class="br"><i class="ph ph-waveform"></i><span><b lang="en">Only if the video has sound</b><b lang="it">Solo se il video ha l'audio</b><span class="t">ElevenLabs</span></span></span></div></li>
+<div class="branches"><span class="br"><i class="ph ph-waveform"></i><span><b lang="en">Only if the video has sound</b><b lang="it">Solo se il video ha l'audio</b><span class="t">ElevenLabs · Earshot · Real SFX</span></span></span></div></li>
 <li class="phase rv" style="--i:6"><span class="dot">6</span><div><h4><span lang="en">Full review</span><span lang="it">Visione d'insieme</span> <i class="k ok">OK</i></h4><p lang="en">The complete draft with graphics and audio. Without this ok the final render never starts.</p><p lang="it">La bozza completa con grafiche e audio. Senza questo ok il render finale non parte.</p></div><div></div></li>
 </ol></div>
 
@@ -898,6 +898,7 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opa
 <button type="button" data-d="hig"><i class="ph ph-sparkle"></i><span lang="en">AI worlds and effects</span><span lang="it">Mondi ed effetti AI</span></button>
 <button type="button" data-d="mach td"><i class="ph ph-cursor-click"></i><span lang="en">An interactive 3D page</span><span lang="it">Una pagina 3D interattiva</span></button>
 <button type="button" data-d="td"><i class="ph ph-lightning"></i><span lang="en">A fast video without Blender</span><span lang="it">Un video veloce senza Blender</span></button>
+<button type="button" data-d="earshot realsfx"><i class="ph ph-speaker-high"></i><span lang="en">Real sound effects</span><span lang="it">Effetti sonori veri</span></button>
 <button type="button" data-d="pony"><i class="ph ph-scissors"></i><span lang="en">Leaner code from Claude</span><span lang="it">Codice più snello da Claude</span></button>
 <button type="button" class="reset" hidden><i class="ph ph-x"></i><span lang="en">Clear</span><span lang="it">Azzera</span></button>
 </div>
@@ -985,6 +986,16 @@ cd ~/.claude/skills/machine && npm i -D playwright && npx playwright install chr
 <p><b><span lang="en">What it does</span><span lang="it">Cosa fa</span></b> <span lang="en">Fast alternative without Blender: rebuilds the machine in three.js and records a tour video in minutes, or makes an interactive page. Shapes are approximate.</span><span lang="it">Alternativa veloce senza Blender: ricostruisce la macchina in three.js e registra un video del tour in pochi minuti, o crea una pagina interattiva. Le forme sono approssimate.</span></p>
 <p><b><span lang="en">When</span><span lang="it">Quando serve</span></b> <span lang="en">A quick &ldquo;how it works&rdquo; video or a pitch, where the real product&rsquo;s fidelity doesn&rsquo;t matter.</span><span lang="it">Un video veloce di &ldquo;come funziona&rdquo; o un pitch, dove la fedelt&agrave; al prodotto vero non conta.</span></p>
 <pre class="cmd"><code>npx skills add elvarofficial/teardown -g -a claude-code</code></pre><p class="note"><span lang="en">Then, once, in the installed folder: <code>npm install &amp;&amp; npx playwright install chromium</code>.</span><span lang="it">Poi, una volta, nella cartella installata: <code>npm install &amp;&amp; npx playwright install chromium</code>.</span></p></article>
+<article class="dep" data-id="earshot"><header><a href="https://github.com/Leonxlnx/earshot"><b>Earshot</b></a><span class="tag opt"><span lang="en">Optional</span><span lang="it">Facoltativa</span></span></header>
+<p><b><span lang="en">What it does</span><span lang="it">Cosa fa</span></b> <span lang="en">Makes machine foley and whooshes locally, at no credit cost, and lets Claude "hear" the mix: what plays when, sync with the cuts, loudness in LUFS.</span><span lang="it">Crea in locale, senza crediti, foley di macchina e whoosh, e fa "sentire" il mix a Claude: cosa suona e quando, sync con i tagli, loudness in LUFS.</span></p>
+<p><b><span lang="en">When</span><span lang="it">Quando serve</span></b> <span lang="en">Phase 5: sound effects first, then a check of the whole mix before you hear it.</span><span lang="it">Fase 5: prima gli effetti sonori, poi un controllo del mix completo prima che lo ascolti tu.</span></p>
+<pre class="cmd"><code>claude plugin marketplace add Leonxlnx/earshot
+claude plugin install earshot@earshot</code></pre></article>
+<article class="dep" data-id="realsfx"><header><a href="https://github.com/Clipwing/skills/tree/main/skills/real-sfx"><b>Real SFX</b></a><span class="tag opt"><span lang="en">Optional</span><span lang="it">Facoltativa</span></span></header>
+<p><b><span lang="en">What it does</span><span lang="it">Cosa fa</span></b> <span lang="en">Sound effects from real recordings in your own library, placed on the exact frame, with a separate SFX track.</span><span lang="it">Effetti sonori da registrazioni vere della tua libreria, messi sul fotogramma esatto, con una traccia SFX separata.</span></p>
+<p><b><span lang="en">When</span><span lang="it">Quando serve</span></b> <span lang="en">Phase 5, first choice for sound effects when you have a sound library.</span><span lang="it">Fase 5, prima scelta per gli effetti sonori se hai una libreria di suoni.</span></p>
+<pre class="cmd"><code>git clone --depth 1 https://github.com/Clipwing/skills /tmp/clipwing
+cp -R /tmp/clipwing/skills/real-sfx ~/.claude/skills/</code></pre></article>
 </div></details>
 
 <details class="group fold"><summary><h3><span lang="en">Quick check</span><span lang="it">Verifica rapida</span></h3><p lang="en">Each line should print a version.</p><p lang="it">Ogni riga deve stampare una versione.</p><i class="ph ph-caret-down"></i></summary>

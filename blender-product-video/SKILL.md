@@ -189,15 +189,20 @@ Checkpoint: ordine, ritmo, transizioni; sul provino le regole del montaggio dell
 - Zone sicure, cambio formato e verifica (`lint`, `check`, snapshot, preview): `references/hyperframes.md`, da leggere prima di costruire.
 Checkpoint: bozza HyperFrames muta (in automatica la sosta 3 arriva dopo questa fase).
 
-## 5. Audio: voce, musica, SFX (ElevenLabs MCP)
+## 5. Audio: voce, musica, SFX (ElevenLabs, real-sfx, Earshot)
 Ogni generazione costa crediti: chiedi l'ok prima, con la stima. **Stima**: `creative_generate_speech` con `estimate_only: true` dà il costo esatto; a occhio la voce costa circa 1 credito per carattere del testo (circa la metà con i modelli flash e turbo), per ogni lingua e ogni take (di default lo strumento ne fa 2). Musica e SFX: chiedi la stima allo strumento prima di lanciarli.
 - **Voce**: `creative_list_voices` → 2–3 voci (lingua, tono), fanne scegliere una → `creative_generate_speech` scena per scena dalle righe di `vo_<lingua>.txt`, sullo stesso flow. **Scaricale**: `creative_get_generations` dà il `full_res_url` di ogni take; `curl -L -o audio/vo_<lingua>_<n>.mp3 '<url>'` con la take scelta. Se un URL non si scarica, chiedi all'utente di salvare i file dal flow in `audio/` con quei nomi. Voce e voice_id in `progetto.md`.
 - **Adatta le scene alla voce**: `python3 $K/fit_vo.py edl.txt <fps del .blend> 1=audio/vo_it_1.mp3 2=audio/vo_it_2.mp3 … [--pad 0.5]` riscrive `extra` perché ogni scena duri almeno quanto la sua voce più il margine (con più lingue usa la più lunga per scena). Poi rifai il montaggio (fase 3, gli shot con `extra` cambiato vengono rifatti).
 - **Dopo `fit_vo.py` le grafiche vanno riallineate**: `timings.json` cambia e i testi entrerebbero in anticipo. Segui "Dopo fit_vo.py" in `references/hyperframes.md`, sul `timings.json` del render che stai per usare.
 - **Sottotitoli** dal render finale: `python3 $K/make_srt.py final_jpg/timings.json delivery/storyboard/vo_<lingua>.txt delivery/sottotitoli_<lingua>.srt 'audio/vo_<lingua>_{n}.mp3'` (per la bozza `preview_jpg/timings.json`). File `.srt` per YouTube/LinkedIn, o bruciati in HyperFrames per i social.
 - **Musica** (opzionale): genere, mood, tempo e se chiude sul logo. Con `creative_generate_in_flow`: nodo `music` (`eleven_music_v2_5`, `instrumental: true`, `duration_seconds` = durata del video), oppure nodo `video-to-music` collegato a `preview_jpg/final.mp4`. In alternativa la skill **media-use**. Si scarica come la voce, in `audio/musica.mp3`.
-- **SFX** (opzionale): suoni legati ai movimenti (motore, scorrimento, clic, sportello, whoosh), ciascuno con l'istante da `timings.json`. Nodo `sfx` (`eleven_text_to_sound_v2`, 0,5–30 s, `loop: true` per i suoni continui).
+- **SFX** (opzionale): suoni legati ai movimenti (motore, scorrimento, clic, sportello, whoosh), ciascuno con l'istante da `timings.json`. Fonte, in quest'ordine:
+  1. skill **real-sfx** (se installata e con le librerie dell'utente nel suo `config.json`): suoni registrati veri, messi sul fotogramma giusto dalla composizione HyperFrames o dalla lista degli istanti; restituisce anche una traccia WAV separata degli SFX e un report. Non costa crediti.
+  2. **Earshot** (plugin `earshot`): `make` / `make_set` per foley e suoni di macchina (metallo, scatti, motori, whoosh) fatti in locale, `sfx_render` per un colpo mirato a un istante. Non costa crediti.
+  3. ElevenLabs, nodo `sfx` (`eleven_text_to_sound_v2`, 0,5–30 s, `loop: true` per i suoni continui), per quello che le prime due non coprono. Costa crediti.
+  Segna la fonte nella riga `SFX` di `progetto.md`.
 - **Mix** in HyperFrames (skill **hyperframes**, parte audio): voce in primo piano, musica abbassata sotto la voce, SFX sincronizzati.
+- **Ascolta il mix con Earshot** (se c'è), visto che tu non senti: `timeline` sul video con l'audio (cosa succede e quando, SFX in sync coi tagli e coi movimenti), `measure` per loudness e picchi (LUFS, dBTP), `critique` per il giudizio d'insieme. Correggi prima di mostrarlo e di' all'utente cosa hai misurato e cosa deve ascoltare lui.
 
 ## 6. Visione d'insieme
 Bozza della composizione completa (`npx hyperframes render --quality draft -o preview/insieme.mp4`): anteprima + grafiche + audio. Mandala e chiedi un giudizio su ritmo, voce, musica, leggibilità. Le correzioni tornano alla fase giusta (scena → 2, testo/grafica → 4, audio → 5).

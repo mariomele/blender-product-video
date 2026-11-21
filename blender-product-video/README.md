@@ -111,7 +111,8 @@ Con ElevenLabs, sempre previo ok per i crediti:
 
 - **Voce fuori campo:** scegli tra 2–3 voci proposte; viene generata scena per scena e le scene si allungano da sole per contenerla.
 - **Musica di sottofondo:** strumentale, con genere e mood a scelta. In alternativa può essere **composta sul video** stesso, seguendone il ritmo.
-- **Effetti sonori:** motore, scorrimento, clic, sportelli, whoosh sulle transizioni, sincronizzati ai movimenti.
+- **Effetti sonori:** motore, scorrimento, clic, sportelli, whoosh sulle transizioni, sincronizzati ai movimenti. Fonti in ordine: registrazioni vere con la skill real-sfx, suoni fatti in locale con Earshot (senza crediti), ElevenLabs per il resto.
+- **Controllo del mix con Earshot:** timeline, sync con i tagli e loudness misurati prima di mostrarti il video.
 - **Sottotitoli:** generati dal testo della voce, come file `.srt` o bruciati nel video per i social.
 
 Voce, musica ed effetti vengono mixati in HyperFrames, con la musica abbassata sotto la voce.
@@ -192,6 +193,8 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
 | [Node.js 22+](https://nodejs.org/en/download) | HyperFrames | installer dal link, oppure `brew install node` |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | grafiche, testi, mix audio | `claude plugin marketplace add heygen-com/hyperframes` poi `claude plugin install hyperframes@hyperframes` |
 | [ElevenLabs MCP](https://elevenlabs.io/mcp) | voce, musica, effetti sonori | `claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp`, poi `/mcp` in Claude Code per accedere |
+| [Earshot](https://github.com/Leonxlnx/earshot) | SFX in locale e controllo del mix (facoltativo) | `claude plugin marketplace add Leonxlnx/earshot` poi `claude plugin install earshot@earshot` |
+| [real-sfx](https://github.com/Clipwing/skills/tree/main/skills/real-sfx) | SFX da registrazioni vere della tua libreria (facoltativo) | copia `skills/real-sfx` del repo in `~/.claude/skills/` |
 | [Blender skills](https://github.com/arjun988/blender-skills) | skill di supporto (blender-director, materials, lighting, lookdev, camera-cinematography, environment-artist…) | istruzioni nel README del repo |
 
 Facoltativi:

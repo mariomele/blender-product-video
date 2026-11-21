@@ -9,6 +9,8 @@ MISS=""; OMISS=""
 for s in $NEED; do has $s || MISS="$MISS $s"; done
 for s in $OPT; do has $s || OMISS="$OMISS $s"; done
 [ -n "$OMISS" ] && echo "OPTIONAL_MISSING:$OMISS (same install command)"
+# SFX sources for phase 5 (optional, other repos)
+has real-sfx || echo "OPTIONAL_MISSING: real-sfx (copy skills/real-sfx from github.com/Clipwing/skills into ~/.claude/skills)"
 [ -z "$MISS" ] && { echo "SKILLS_OK"; exit 0; }
 echo "MISSING:$MISS"
 echo "install (after the user's ok):"
