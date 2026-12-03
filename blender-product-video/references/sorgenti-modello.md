@@ -8,8 +8,9 @@ Quando l'utente chiede cosa mandare: **STEP** è il migliore (misure esatte, par
 
 | Formato | Entra con `import_model.py` | Serve | Unità |
 |---|---|---|---|
-| **STEP / STP** | sì | **text-to-cad** (comando `cad`) | automatica: le parti restano separate con il loro nome |
+| **STEP / STP** | sì | **text-to-cad** (comando `cad`), altrimenti **FreeCAD** | automatica: le parti restano separate con il loro nome |
 | **3MF** | sì | **text-to-cad** | automatica |
+| **IGES/IGS, BREP, FreeCAD (`.FCStd`)** | sì | **FreeCAD** (`freecadcmd`, `references/freecad-mcp.md`) | automatica; l'IGES entra come un oggetto unico |
 | **GLB / glTF** | sì | niente | `m` (tiene colori e parti) |
 | **Scheda KiCad** (`.kicad_pcb`) | sì, dopo `cad kicad_pcb export <scheda>.kicad_pcb --to glb --out source/pcb.glb` | **text-to-cad** (skill **text-to-cad:pcb**) | `m`; i componenti senza modello 3D restano fuori e l'export li nomina: chiedi i loro STEP o accetta la scheda senza |
 | **FBX, OBJ, STL, PLY, USD/USDZ/USDC, ABC** | sì | niente | STL e OBJ da CAD sono quasi sempre in `mm` |
@@ -18,10 +19,10 @@ Quando l'utente chiede cosa mandare: **STEP** è il migliore (misure esatte, par
 | **SVG** | sì | niente | chiedi l'unità del disegno |
 | **PDF vettoriale** | sì, la pagina 1, a grandezza reale sulla carta | **poppler** (`brew install poppler`, chiedi l'ok) | se il disegno è in scala 1:N, moltiplica per N e controlla una quota |
 | **DXF** | no | chiedi l'export in SVG, DWG o PDF, oppure installa l'estensione "Import AutoCAD DXF" (con ok) | |
-| **IGES/IGS, SolidWorks (SLDPRT/SLDASM), Inventor (IPT/IAM), Fusion (F3D), CATIA (CATPart), Creo (PRT/ASM), Parasolid (X_T), Rhino (3DM), SketchUp (SKP), Onshape** | no, Blender non li apre | chiedi l'export in **STEP** (con l'assieme, non il pezzo singolo) o in **GLB** | |
+| **SolidWorks (SLDPRT/SLDASM), Inventor (IPT/IAM), Fusion (F3D), CATIA (CATPart), Creo (PRT/ASM), Parasolid (X_T), Rhino (3DM), SketchUp (SKP), Onshape** | no, Blender non li apre | chiedi l'export in **STEP** (con l'assieme, non il pezzo singolo) o in **GLB** | |
 
 Note:
-- STEP e 3MF passano da `cad ... export` in un GLB in metri (tolleranza 0,05 mm, curve lisce anche nei primi piani). Senza `cad` lo script lo dice: chiedi l'export GLB dal CAD.
+- STEP e 3MF passano da `cad ... export` in un GLB in metri (tolleranza 0,05 mm, curve lisce anche nei primi piani). Senza `cad`, STEP, IGES, BREP e FCStd passano da FreeCAD (stessa tolleranza, colori persi); senza nessuno dei due lo script lo dice: chiedi l'export GLB dal CAD.
 - DWG: legge solo il 2D, cioè linee, archi e polilinee. Quote, testi e retini non vengono letti, e un DWG solo 3D, vuoto o di una versione recente non letta dà errore: in quel caso chiedi un export in SVG, PDF o STEP.
 - Dai disegni 2D (DWG, SVG, PDF) si estrudono i profili o si ricostruiscono le parti in build123d (sotto). Controlla sempre la scala su una quota nota.
 

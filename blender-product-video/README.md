@@ -52,7 +52,7 @@ Il render finale parte **solo** dopo un ok esplicito. Prima di cancellare file l
 | Hai… | La skill… |
 |---|---|
 | **Un modello 3D** (GLB, glTF, FBX, OBJ, STL, PLY, USD, ABC) | Lo importa direttamente in scala reale. |
-| **Un file CAD nativo** (STEP, IGES, SolidWorks, Inventor, Onshape, Fusion) | Lo STEP lo converte da solo in GLB con [text-to-cad](https://github.com/earthtojake/text-to-cad), con le parti separate e in scala reale. Per gli altri formati ti chiede un export in STEP o GLB dal programma CAD. |
+| **Un file CAD nativo** (STEP, IGES, FreeCAD, SolidWorks, Inventor, Onshape, Fusion) | Lo STEP lo converte da solo in GLB con [text-to-cad](https://github.com/earthtojake/text-to-cad), con le parti separate e in scala reale; IGES, BREP, `.FCStd` (e STEP senza text-to-cad) passano da [FreeCAD](https://www.freecad.org). Per gli altri formati ti chiede un export in STEP o GLB dal programma CAD. |
 | **Una scheda elettronica KiCad** (`.kicad_pcb`) | La esporta in GLB con i suoi componenti 3D, con [text-to-cad](https://github.com/earthtojake/text-to-cad), e la mette nel video, per esempio dentro la sezione del prodotto. |
 | **Un disegno vettoriale** (SVG, DXF, DWG, PDF vettoriale) | Importa direttamente SVG e DWG. Il DWG viene letto con [LibreDWG](https://www.gnu.org/software/libredwg/) e solo nella parte 2D; per i DXF chiede un export in SVG o DWG. Poi estrude i profili e ricostruisce le parti. |
 | **Un disegno scansionato o uno schizzo quotato** | Legge le quote e modella il pezzo a partire da quelle. Le quote mancanti le chiede, non le inventa. |
@@ -86,6 +86,7 @@ Nel brief la skill chiede dove deve stare il prodotto e con che atmosfera:
 - **Foto di riferimento (facoltativa):**
   - se è una foto a 360°, diventa direttamente l'illuminazione della scena;
   - se è una foto normale, la skill ne ricava luce, colori e materiali e ricostruisce un set simile, oppure la usa come sfondo reale con le ombre del prodotto.
+- **Il posto vero, scansionato (facoltativo):** il reparto, lo stand o il negozio del cliente rilevati col telefono con [Polycam](https://poly.cam), Scaniverse o RoomPlan ed esportati in GLB. La skill lo mette in scala e in bolla, lo alleggerisce e illumina il prodotto con una foto 360° dello stesso posto, così riflessi e ombre sono quelli veri. Gli splat (Gaussian Splatting) non entrano nel render: serve la mesh.
 
 ## Colori delle infografiche
 
@@ -142,8 +143,9 @@ Nella cartella `scripts/`:
 | Script | A cosa serve |
 |---|---|
 | `check_skills.sh` | Controlla che ci siano le skill Blender obbligatorie (arjun988/blender-skills) e, se mancano, stampa i comandi per installarle; segnala a parte quelle facoltative (environment-artist, set-dressing, asset-optimization). |
-| `import_model.py` | Importa in scala reale qualsiasi file accettato (STEP, 3MF, GLB, FBX, OBJ, STL, PLY, USD, ABC, .blend, DWG, SVG, PDF vettoriale) e stampa le dimensioni, per controllare subito la scala. |
-| `fea_surface.py`, `fea_to_blend.py` | Portano in Blender il risultato di un calcolo di resistenza di text-to-cad: superficie del pezzo, deformazione esagerata e colori della tensione, animati mentre entra il carico. |
+| `import_model.py` | Importa in scala reale qualsiasi file accettato (STEP, IGES, BREP, FCStd, 3MF, GLB, FBX, OBJ, STL, PLY, USD, ABC, .blend, DWG, SVG, PDF vettoriale, scansioni GLB) e stampa le dimensioni, per controllare subito la scala. |
+| `freecad_to_obj.py` | Usato da `import_model.py`: apre con FreeCAD (`freecadcmd`) STEP, IGES, BREP e FCStd e li esporta in OBJ, una parte per oggetto con il suo nome. |
+| `fea_surface.py`, `fea_to_blend.py` | Portano in Blender il risultato di un calcolo di resistenza di text-to-cad o di FreeCAD (CalculiX): superficie del pezzo, deformazione esagerata e colori della tensione, animati mentre entra il carico. |
 | `preview.sh` (+ `preview.py`) | Storyboard a griglia e anteprima animata a 24, 12, 6 o 3 fps, con lo stesso controllo anti-blocco della GPU di `render_all.sh`. |
 | `render_all.sh` | Renderizza tutte le scene, controlla che non manchino frame, monta il video e scrive `timings.json` con i tempi di ogni scena. Si accorge se cambi la durata di una scena e rifà solo quella. |
 | `render_seg_gpu.py` | Renderizza una scena, eventualmente allungandola per la voce. Con `--redo` rifà solo il tratto modificato. Qualità con `SPP` e `JPG_Q`; con `OUT_FPS` ricampiona a qualsiasi fps. |
@@ -204,6 +206,7 @@ Facoltativi:
 - [Ponytail](https://github.com/DietrichGebert/ponytail) (consigliato): fa scrivere a Claude script corti e riusa quelli che ci sono già, quindi meno token, meno errori e anteprime più veloci; `/ponytail-review` controlla gli script prima del render finale. `claude plugin marketplace add DietrichGebert/ponytail` e `claude plugin install ponytail@ponytail`.
 - [Higgsfield MCP](https://higgsfield.ai): extra AI facoltativi, sempre previo ok per i crediti: il pezzo dentro la fabbrica o in un mondo più grande (mondo generato, prodotto vero da Blender sopra), persone, grafiche ed effetti più spettacolari con il testo esatto messo da HyperFrames, upscale dei render, cambi di formato. Mai su sezioni, esplosi, calcoli, quote o loghi.
 - [text-to-cad](https://github.com/earthtojake/text-to-cad): converte gli STEP in GLB, modella le parti meccaniche in CAD parametrico, fa calcoli di resistenza e tavole tecniche, trova assi e fine corsa dei giunti di robot e macchine, esporta in 3D le schede KiCad, con [build123d](https://github.com/gumyr/build123d) (incluso). Le parti normalizzate (viti, cuscinetti, ingranaggi, tubi, flange) arrivano da [bd_warehouse](https://github.com/gumyr/bd_warehouse), che `cad run` scarica da solo la prima volta. Installazione: vedi il README del repo.
+- [FreeCAD](https://www.freecad.org) e [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp): FreeCAD apre IGES, BREP, FCStd e STEP senza text-to-cad; con l'MCP Claude modella dal vivo in FreeCAD e fa calcoli di resistenza con CalculiX. Installazione in `references/freecad-mcp.md`.
 - [LibreDWG](https://www.gnu.org/software/libredwg/): per leggere i disegni DWG di AutoCAD, solo la parte 2D. `brew install libredwg`
 - [Machine skill](https://github.com/AirsupHQ/machine-skill): solo per la pagina interattiva extra. `git clone https://github.com/AirsupHQ/machine-skill.git ~/.claude/skills/machine`; per screenshot e video della pagina serve Playwright: `npm i -D playwright && npx playwright install chromium` nella cartella della skill.
 

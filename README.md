@@ -120,9 +120,11 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
 | a finished video with text and voice | + HyperFrames, ElevenLabs |
 | leaner, faster code from Claude | + Ponytail |
 | to start from a STEP, a drawing or a sketch | + text-to-cad |
+| to start from an IGES or a FreeCAD file, or model and calculate in FreeCAD | + FreeCAD (+ FreeCAD MCP) |
 | to start from an AutoCAD DWG | + LibreDWG |
 | to start from a product web page | + Firecrawl |
-| to show strength or a technical drawing | + text-to-cad |
+| to show strength or a technical drawing | + text-to-cad (strength also with FreeCAD) |
+| to put the product in the client's real place, scanned with a phone (Polycam…) | nothing extra |
 | to move a robot or a machine within its real joint limits | + text-to-cad |
 | to show a KiCad circuit board in 3D | + text-to-cad |
 | to mix the client's real footage with the 3D (b-roll, split screen) | + HyperFrames |
@@ -233,6 +235,17 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
   ```bash
   curl -fsSL https://texttocad.dev/install.sh | sh
   ```
+
+- **[FreeCAD](https://www.freecad.org) + [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp)**: FreeCAD alone opens IGES, BREP and `.FCStd` files and STEP without text-to-cad (parts kept, by name); with the MCP Claude models live in FreeCAD, inserts standard parts from its library and runs stress analyses with CalculiX, which the skill turns into the blue-to-red bending scene. *When:* you have an IGES or FreeCAD file, no text-to-cad, or you work in FreeCAD.
+
+  ```bash
+  brew install --cask freecad
+  git clone --depth 1 https://github.com/neka-nat/freecad-mcp.git /tmp/freecad-mcp
+  mkdir -p ~/Library/Application\ Support/FreeCAD/v1-1/Mod/
+  cp -r /tmp/freecad-mcp/addon/FreeCADMCP ~/Library/Application\ Support/FreeCAD/v1-1/Mod/
+  claude mcp add freecad -- uvx freecad-mcp
+  ```
+  Then in FreeCAD: workbench **MCP Addon** → **Start RPC Server**. Needs [uv](https://docs.astral.sh/uv/).
 
 - **[LibreDWG](https://www.gnu.org/software/libredwg/)**: reads AutoCAD DWG drawings, 2D only, at real scale. *When:* your source is a `.dwg`.
 
@@ -366,9 +379,11 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
 | un video finito con testi e voce | + HyperFrames, ElevenLabs |
 | codice più snello e veloce da Claude | + Ponytail |
 | partire da uno STEP, un disegno o uno schizzo | + text-to-cad |
+| partire da un IGES o da un file FreeCAD, o modellare e calcolare in FreeCAD | + FreeCAD (+ FreeCAD MCP) |
 | partire da un DWG di AutoCAD | + LibreDWG |
 | partire dalla pagina web del prodotto | + Firecrawl |
-| mostrare la resistenza o una tavola tecnica | + text-to-cad |
+| mostrare la resistenza o una tavola tecnica | + text-to-cad (la resistenza anche con FreeCAD) |
+| mettere il prodotto nel posto vero del cliente, scansionato col telefono (Polycam…) | niente in più |
 | muovere un robot o una macchina entro i fine corsa veri dei giunti | + text-to-cad |
 | mostrare in 3D una scheda elettronica KiCad | + text-to-cad |
 | montare riprese vere del cliente insieme al 3D (b-roll, split screen) | + HyperFrames |
@@ -479,6 +494,17 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
   ```bash
   curl -fsSL https://texttocad.dev/install.sh | sh
   ```
+
+- **[FreeCAD](https://www.freecad.org) + [FreeCAD MCP](https://github.com/neka-nat/freecad-mcp)**: FreeCAD da solo apre IGES, BREP, file `.FCStd` e STEP senza text-to-cad (con le parti separate e i loro nomi); con l'MCP Claude modella dal vivo in FreeCAD, inserisce parti standard dalla sua libreria e fa calcoli di resistenza con CalculiX, che la skill trasforma nella scena del pezzo che si piega dal blu al rosso. *Quando:* hai un IGES o un file FreeCAD, non hai text-to-cad, o lavori in FreeCAD.
+
+  ```bash
+  brew install --cask freecad
+  git clone --depth 1 https://github.com/neka-nat/freecad-mcp.git /tmp/freecad-mcp
+  mkdir -p ~/Library/Application\ Support/FreeCAD/v1-1/Mod/
+  cp -r /tmp/freecad-mcp/addon/FreeCADMCP ~/Library/Application\ Support/FreeCAD/v1-1/Mod/
+  claude mcp add freecad -- uvx freecad-mcp
+  ```
+  Poi in FreeCAD: banco di lavoro **MCP Addon** → **Start RPC Server**. Serve [uv](https://docs.astral.sh/uv/).
 
 - **[LibreDWG](https://www.gnu.org/software/libredwg/)**: legge i disegni DWG di AutoCAD, solo 2D, in scala reale. *Quando:* la sorgente è un `.dwg`.
 
