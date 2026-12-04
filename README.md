@@ -101,6 +101,24 @@ It guides Claude Code, and you, through the whole making of a 3D product video: 
 
 ### Install
 
+**0. Starting from zero: Claude Code in a folder**
+
+Skip this if you already use Claude Code.
+
+1. Open the terminal. Mac: `Cmd + Space`, type *Terminal*, Enter. Windows: Start menu, *PowerShell*.
+2. Install Claude Code:
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash        # Mac
+   irm https://claude.ai/install.ps1 | iex               # Windows (PowerShell)
+   ```
+3. Make a folder for the project and go into it (put the photos, CAD files and PDFs of the product here):
+   ```bash
+   mkdir -p ~/Desktop/product-video && cd ~/Desktop/product-video
+   ```
+4. Start it with `claude`. The first time it opens the browser to sign in with your Claude account (Pro, Max or Console). When it asks whether to trust the folder, answer yes.
+
+No terminal? The Claude desktop app has a **Code** tab: pick the folder there and you're in the same place. Claude Code runs on Mac and Windows; this skill is tested on Mac with Apple Silicon.
+
 **1. The skill**
 
 ```bash
@@ -359,6 +377,24 @@ Guida Claude Code, e te, in tutto il percorso di un video 3D di prodotto: macchi
 I dettagli di ogni fase, gli script e l'elenco di montaggio (EDL) sono nella [documentazione completa](blender-product-video/README.md).
 
 ### Installazione
+
+**0. Si parte da zero: Claude Code in una cartella**
+
+Salta questo passo se usi già Claude Code.
+
+1. Apri il terminale. Mac: `Cmd + Spazio`, scrivi *Terminale*, Invio. Windows: menu Start, *PowerShell*.
+2. Installa Claude Code:
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash        # Mac
+   irm https://claude.ai/install.ps1 | iex               # Windows (PowerShell)
+   ```
+3. Crea una cartella per il progetto ed entraci (qui metti foto, file CAD e PDF del prodotto):
+   ```bash
+   mkdir -p ~/Desktop/video-prodotto && cd ~/Desktop/video-prodotto
+   ```
+4. Avvialo con `claude`. La prima volta apre il browser per accedere con il tuo account Claude (Pro, Max o Console). Quando chiede se ti fidi della cartella, rispondi sì.
+
+Niente terminale? L'app desktop di Claude ha la scheda **Code**: scegli lì la cartella e sei nello stesso punto. Claude Code funziona su Mac e Windows; questa skill è collaudata su Mac con Apple Silicon.
 
 **1. La skill**
 
