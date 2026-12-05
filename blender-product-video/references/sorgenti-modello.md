@@ -40,7 +40,10 @@ Note:
 - Foto che servono: fronte, retro, due lati, alto, una o due 3/4, primi piani di giunzioni, loghi, etichette, comandi. Luce diffusa, niente grandangolo spinto, possibilmente un metro o un oggetto di misura nota nell'inquadratura.
 - Almeno **una misura reale** (lunghezza totale o altezza): senza, la scala è inventata.
 - Monta le foto come riferimento (`bpy.ops.image.import_as_mesh_planes` o Empty immagine sugli assi) e modella a blocchi, poi dettaglia. Skill: **blender-director**, **hard-surface**, **prop-artist**.
-- L'image-to-3D con AI (Higgsfield `generate_3d`, Magnific `models3d_generate`) serve solo per una bozza o per oggetti di contorno, mai per parti tecniche. Costa crediti: chiedi.
+- **Modelli 3D con l'AI** (facoltativo, costa crediti): **Higgsfield MCP** `generate_3d` o **Magnific MCP** `models3d_generate` (poi `models3d_remesh` per alleggerire, `models3d_retexture`, `models3d_convert`). Da 1–4 foto con lo sfondo tolto (`remove_background` / `images_remove_background`) o da un testo, escono GLB senza misure reali.
+  - **Per cosa**: l'ambiente e il contorno (capannone, scaffali, carrelli, pallet, banchi, serbatoi, prodotti finiti, manichini), le macchine vicine sulla linea, una prima bozza del prodotto mentre si aspetta il CAD. Mai per il prodotto in primo piano, sezioni, esplosi, quote, loghi o targhe: lì la geometria deve essere vera.
+  - **Come**: prima i crediti (Higgsfield `balance`, Magnific `magnific_start` poi `account_balance`), di' quanto costa e aspetta l'ok; mai ripetere alla cieca una chiamata fallita. Salva in `source/ai/<nome>.glb`, importalo con `import_model.py` come gli altri e **scalalo a una misura vera** (altezza del carrello, lunghezza della macchina vicina). Guardalo da tutte le camere: parti fuse, gambe in più, scritte inventate. Se non regge, meglio un blocco pulito o un asset da libreria.
+  - Segna in `progetto.md` quali oggetti sono AI.
 
 ## CAD parametrico (build123d)
 

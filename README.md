@@ -279,10 +279,18 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
 
   Then `/mcp` to sign in.
 
-- **[Higgsfield MCP](https://higgsfield.ai/mcp)**: AI on top of Blender: the part in its factory or a bigger world, people, spectacular effects under exact HyperFrames text, upscale, reframing. *When:* social and launch videos that need scale; never on cutaways, exploded views, numbers or logos; credits asked first.
+- **[Higgsfield MCP](https://higgsfield.ai/mcp)**: AI on top of Blender: the part in its factory or a bigger world, people, spectacular effects under exact HyperFrames text, upscale, reframing. Also **3D models from photos** (`generate_3d`) for the setting and context objects. *When:* social and launch videos that need scale; never on cutaways, exploded views, numbers or logos; credits asked first.
 
   ```bash
   claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp
+  ```
+
+  Then `/mcp` to sign in.
+
+- **[Magnific MCP](https://docs.magnific.com/modelcontextprotocol)**: 3D models generated with AI from photos or text (`models3d_generate`, then remesh, retexture, convert to GLB/FBX/OBJ) for the setting: hall, racks, forklifts, pallets, nearby machines, a first draft while waiting for the CAD. *When:* the scene needs a world around the product and there is no CAD for it; never for the product close up, cutaways or logos; credits asked first.
+
+  ```bash
+  claude mcp add --transport http magnific https://mcp.magnific.com
   ```
 
   Then `/mcp` to sign in.
@@ -556,10 +564,18 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
 
   Poi `/mcp` per accedere.
 
-- **[Higgsfield MCP](https://higgsfield.ai/mcp)**: AI sopra Blender: il pezzo nella fabbrica o in un mondo più grande, persone, effetti spettacolari sotto il testo esatto di HyperFrames, upscale, cambi di formato. *Quando:* video social e di lancio che hanno bisogno di scala; mai su sezioni, esplosi, numeri o loghi; crediti chiesti prima.
+- **[Higgsfield MCP](https://higgsfield.ai/mcp)**: AI sopra Blender: il pezzo nella fabbrica o in un mondo più grande, persone, effetti spettacolari sotto il testo esatto di HyperFrames, upscale, cambi di formato. Anche **modelli 3D da foto** (`generate_3d`) per l'ambiente e gli oggetti di contorno. *Quando:* video social e di lancio che hanno bisogno di scala; mai su sezioni, esplosi, numeri o loghi; crediti chiesti prima.
 
   ```bash
   claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp
+  ```
+
+  Poi `/mcp` per accedere.
+
+- **[Magnific MCP](https://docs.magnific.com/modelcontextprotocol)**: modelli 3D generati con l'AI da foto o testo (`models3d_generate`, poi remesh, retexture, conversione in GLB/FBX/OBJ) per l'ambiente: capannone, scaffali, carrelli, pallet, macchine vicine, una prima bozza in attesa del CAD. *Quando:* la scena ha bisogno di un mondo attorno al prodotto e non c'è un CAD; mai per il prodotto in primo piano, sezioni o loghi; crediti chiesti prima.
+
+  ```bash
+  claude mcp add --transport http magnific https://mcp.magnific.com
   ```
 
   Poi `/mcp` per accedere.
