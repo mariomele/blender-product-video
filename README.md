@@ -139,6 +139,8 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
 | leaner, faster code from Claude | + Ponytail |
 | to start from a STEP, a drawing or a sketch | + text-to-cad |
 | to start from an IGES or a FreeCAD file, or model and calculate in FreeCAD | + FreeCAD (+ FreeCAD MCP) |
+| to start from a STEP without text-to-cad, or a Rhino 3DM | + SolidCraft |
+| to build the part from dimensions only, with no CAD file | + Sculta |
 | to start from an AutoCAD DWG | + LibreDWG |
 | to start from a product web page | + Firecrawl |
 | to show strength or a technical drawing | + text-to-cad (strength also with FreeCAD) |
@@ -264,6 +266,19 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
   claude mcp add freecad -- uvx freecad-mcp
   ```
   Then in FreeCAD: workbench **MCP Addon** → **Start RPC Server**. Needs [uv](https://docs.astral.sh/uv/).
+
+- **[SolidCraft](https://solidcraft.io)**: parametric CAD with a command line and an MCP. Without text-to-cad the skill uses it on its own to turn a STEP into a GLB (parts, names and colours kept); with the MCP it also opens IGES, FreeCAD and Rhino `.3dm` files. *When:* you have a STEP and no text-to-cad, or a `.3dm`. Download the app from solidcraft.io, then:
+
+  ```bash
+  claude mcp add -s user solidcraft -- /Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli mcp --allow-path ~/Projects
+  ```
+  `--allow-path` is the folder where your projects live: the MCP reads and writes only there.
+
+- **[Sculta](https://github.com/wrong-nebula/sculta)**: headless modelling engine in Rust with MCP and CLI; builds mechanical parts (flanges, shafts, gears, profiles) from dimensions, with booleans that always close and an instant preview, and hands them to Blender as a GLB. It models only: animation, materials and render stay in Blender. *When:* you have dimensions or a dimensioned drawing but no CAD file.
+
+  ```bash
+  claude mcp add -s user sculta -- npx -y -p sculta-3d sculta-mcp
+  ```
 
 - **[LibreDWG](https://www.gnu.org/software/libredwg/)**: reads AutoCAD DWG drawings, 2D only, at real scale. *When:* your source is a `.dwg`.
 
@@ -424,6 +439,8 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
 | codice più snello e veloce da Claude | + Ponytail |
 | partire da uno STEP, un disegno o uno schizzo | + text-to-cad |
 | partire da un IGES o da un file FreeCAD, o modellare e calcolare in FreeCAD | + FreeCAD (+ FreeCAD MCP) |
+| partire da uno STEP senza text-to-cad, o da un Rhino 3DM | + SolidCraft |
+| costruire il pezzo solo dalle quote, senza file CAD | + Sculta |
 | partire da un DWG di AutoCAD | + LibreDWG |
 | partire dalla pagina web del prodotto | + Firecrawl |
 | mostrare la resistenza o una tavola tecnica | + text-to-cad (la resistenza anche con FreeCAD) |
@@ -549,6 +566,19 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
   claude mcp add freecad -- uvx freecad-mcp
   ```
   Poi in FreeCAD: banco di lavoro **MCP Addon** → **Start RPC Server**. Serve [uv](https://docs.astral.sh/uv/).
+
+- **[SolidCraft](https://solidcraft.io)**: CAD parametrico con riga di comando e MCP. Senza text-to-cad la skill lo usa da sola per trasformare lo STEP in GLB (con parti, nomi e colori); con l'MCP apre anche IGES, file FreeCAD e Rhino `.3dm`. *Quando:* hai uno STEP e non hai text-to-cad, o un `.3dm`. Scarica l'app da solidcraft.io, poi:
+
+  ```bash
+  claude mcp add -s user solidcraft -- /Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli mcp --allow-path ~/Progetti
+  ```
+  `--allow-path` è la cartella dei tuoi progetti: l'MCP legge e scrive solo lì.
+
+- **[Sculta](https://github.com/wrong-nebula/sculta)**: motore di modellazione headless in Rust con MCP e CLI; costruisce dalle quote i pezzi meccanici (flange, alberi, ingranaggi, profili), con booleane sempre chiuse e anteprima istantanea, e li passa a Blender in GLB. Fa solo la modellazione: animazione, materiali e render restano in Blender. *Quando:* hai le quote o un disegno quotato ma nessun file CAD.
+
+  ```bash
+  claude mcp add -s user sculta -- npx -y -p sculta-3d sculta-mcp
+  ```
 
 - **[LibreDWG](https://www.gnu.org/software/libredwg/)**: legge i disegni DWG di AutoCAD, solo 2D, in scala reale. *Quando:* la sorgente è un `.dwg`.
 

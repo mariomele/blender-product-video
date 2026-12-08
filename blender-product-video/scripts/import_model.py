@@ -1,6 +1,6 @@
 # Imports a model or 2D drawing into an empty scene at real scale, centred on the floor, and saves a .blend.
 # usage: blender -b --factory-startup --python import_model.py -- <file> <out.blend> [unit: m|cm|mm|in]
-# .step/.stp/.3mf go through text-to-cad (cad ... export to GLB, unit m); without cad, and for .igs/.iges/.brep/.fcstd, through FreeCAD (freecad_to_obj.py, OBJ in mm); .pdf (vector) through pdftocairo; .dwg (2D only) through LibreDWG's dwg2SVG, unit mm by default.
+# .step/.stp/.3mf go through text-to-cad (cad ... export to GLB, unit m); without cad, .step/.stp through SolidCraft (solidcraft-cli run, GLB in m); without both, and for .igs/.iges/.brep/.fcstd, through FreeCAD (freecad_to_obj.py, OBJ in mm); .pdf (vector) through pdftocairo; .dwg (2D only) through LibreDWG's dwg2SVG, unit mm by default.
 # Prints the size in metres: check it against a real dimension before going on.
 import bpy, sys, os, re, subprocess, shutil
 from mathutils import Vector
@@ -13,6 +13,14 @@ if ext0 in ('.step', '.stp', '.3mf') and shutil.which('cad'):  # exact CAD: text
     r = subprocess.run(['cad', 'threemf' if ext0 == '.3mf' else 'step', 'export', src, glb, '--tolerance', '0.05'], capture_output=True, text=True)
     if r.returncode and (ext0 == '.3mf' or not FCCMD): sys.exit("ERR cad export: " + (r.stderr or r.stdout)[-400:])
     if r.returncode: print("cad export fallito, provo con FreeCAD: " + (r.stderr or r.stdout)[-200:])
+    else: src, rest = glb, ['m']
+SCCLI = shutil.which('solidcraft-cli') or next((p for p in ('/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli',) if os.path.exists(p)), None)
+if ext0 in ('.step', '.stp') and ext0 == os.path.splitext(src)[1].lower() and SCCLI:  # SolidCraft: metre GLB, parts, names and colours kept
+    glb = os.path.splitext(os.path.abspath(out))[0] + '.glb'
+    r = subprocess.run([SCCLI, 'run', '--in', os.path.abspath(src), '--out', glb, '--quality', 'fine', '--quiet'], capture_output=True, text=True)
+    if r.returncode or not os.path.exists(glb):
+        if not FCCMD: sys.exit("ERR SolidCraft: " + (r.stderr or r.stdout)[-400:])
+        print("SolidCraft fallito, provo con FreeCAD: " + (r.stderr or r.stdout)[-200:])
     else: src, rest = glb, ['m']
 if ext0 == os.path.splitext(src)[1].lower() and ext0 in ('.step', '.stp', '.igs', '.iges', '.brep', '.brp', '.fcstd'):  # FreeCAD: OBJ in mm, one object per part
     if not FCCMD:
