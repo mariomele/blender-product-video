@@ -275,7 +275,7 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
   ```
   `--allow-path` is the folder where your projects live: the MCP reads and writes only there.
 
-- **[Sculta](https://github.com/wrong-nebula/sculta)**: headless modelling engine in Rust with MCP and CLI; builds mechanical parts (flanges, shafts, gears, profiles) from dimensions, with booleans that always close and an instant preview, and hands them to Blender as a GLB. It models only: animation, materials and render stay in Blender. *When:* you have dimensions or a dimensioned drawing but no CAD file.
+- **[Sculta](https://github.com/wrong-nebula/sculta)**: headless modelling engine in Rust with MCP and CLI; builds mechanical parts (flanges, shafts, gears, profiles) from dimensions, with booleans that always close and an instant preview, and hands them to Blender as a GLB. It models only: animation, materials and render stay in Blender. *When:* you have dimensions or a dimensioned drawing but no CAD file. Nothing to download: it runs with `npx` from [npm](https://www.npmjs.com/package/sculta-3d); ready-made binaries on [GitHub](https://github.com/wrong-nebula/sculta/releases).
 
   ```bash
   claude mcp add -s user sculta -- npx -y -p sculta-3d sculta-mcp
@@ -576,7 +576,7 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
   ```
   `--allow-path` è la cartella dei tuoi progetti: l'MCP legge e scrive solo lì.
 
-- **[Sculta](https://github.com/wrong-nebula/sculta)**: motore di modellazione headless in Rust con MCP e CLI; costruisce dalle quote i pezzi meccanici (flange, alberi, ingranaggi, profili), con booleane sempre chiuse e anteprima istantanea, e li passa a Blender in GLB. Fa solo la modellazione: animazione, materiali e render restano in Blender. *Quando:* hai le quote o un disegno quotato ma nessun file CAD.
+- **[Sculta](https://github.com/wrong-nebula/sculta)**: motore di modellazione headless in Rust con MCP e CLI; costruisce dalle quote i pezzi meccanici (flange, alberi, ingranaggi, profili), con booleane sempre chiuse e anteprima istantanea, e li passa a Blender in GLB. Fa solo la modellazione: animazione, materiali e render restano in Blender. *Quando:* hai le quote o un disegno quotato ma nessun file CAD. Niente da scaricare: parte con `npx` da [npm](https://www.npmjs.com/package/sculta-3d); i programmi già pronti sono su [GitHub](https://github.com/wrong-nebula/sculta/releases).
 
   ```bash
   claude mcp add -s user sculta -- npx -y -p sculta-3d sculta-mcp
