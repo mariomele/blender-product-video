@@ -223,7 +223,7 @@ Checkpoint (guidata): **ok al render finale** con codice e stima, nella riga `Ok
 - Se cambiano `extra` o la durata dello shot, ci pensa `render_all.sh` (fase 3): rifà lo shot intero e sposta i vecchi frame da parte.
 
 ## 9. Consegna
-`$K/deliver.sh delivery/video.mp4 delivery [max_mb=28]` produce `master.mp4` (H.264 alta qualità, audio a **−14 LUFS**, −1 dBTP, faststart) e `light.mp4` (sotto `max_mb`, per telefono, WhatsApp o email). Più i `sottotitoli_<lingua>.srt` della fase 5 e, se c'è, `delivery/<nome>_tavola.pdf`.
+`$K/deliver.sh delivery/video.mp4 delivery [max_mb=28]` produce `master.mp4` (H.264 alta qualità, audio a **−14 LUFS**, −1 dBTP, faststart) e `light.mp4` (sotto `max_mb`, per telefono, WhatsApp o email). Se c'è la skill **ffmpeg-skill**, controlla ogni file contro le specifiche della piattaforma prima di mandarlo: `python3 ~/.claude/skills/ffmpeg-skill/scripts/check.py --platform <reels|tiktok|shorts|youtube|linkedin> delivery/master.mp4` (PASS/WARN/FAIL su formato, durata, loudness, peso); un FAIL si corregge prima della consegna. Più i `sottotitoli_<lingua>.srt` della fase 5 e, se c'è, `delivery/<nome>_tavola.pdf`.
 
 | Piattaforma | Formato | Note |
 |---|---|---|

@@ -147,7 +147,7 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
 | to put the product in the client's real place, scanned with a phone (Polycam…) | nothing extra |
 | to move a robot or a machine within its real joint limits | + text-to-cad |
 | to show a KiCad circuit board in 3D | + text-to-cad |
-| to mix the client's real footage with the 3D (b-roll, split screen) | + HyperFrames |
+| to mix the client's real footage with the 3D (b-roll, split screen) | + HyperFrames, ffmpeg-skill |
 | the factory, a bigger world, people, flashier graphics | + Higgsfield |
 | an interactive 3D page too | + Machine |
 
@@ -222,6 +222,12 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
   ```bash
   claude plugin marketplace add Leonxlnx/earshot
   claude plugin install earshot@earshot
+  ```
+
+- **[ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)** (recommended): 41 tools on your local FFmpeg, no cloud; reads real footage (variable frame rate, rotation), stabilises and cuts it, and checks every delivery file against the platform specs (PASS/WARN/FAIL on format, length, loudness, size). *When:* real footage, and phase 9 before delivery. Needs FFmpeg 6.1+.
+
+  ```bash
+  npx ffmpeg-skill
   ```
 
 - **[Real SFX](https://github.com/Clipwing/skills/tree/main/skills/real-sfx)** (recommended): sound effects from real recordings in your own library, placed on the exact frame. *When:* phase 5, when Openverse SFX has no fitting sound.
@@ -448,7 +454,7 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
 | mettere il prodotto nel posto vero del cliente, scansionato col telefono (Polycam…) | niente in più |
 | muovere un robot o una macchina entro i fine corsa veri dei giunti | + text-to-cad |
 | mostrare in 3D una scheda elettronica KiCad | + text-to-cad |
-| montare riprese vere del cliente insieme al 3D (b-roll, split screen) | + HyperFrames |
+| montare riprese vere del cliente insieme al 3D (b-roll, split screen) | + HyperFrames, ffmpeg-skill |
 | la fabbrica, un mondo più grande, persone, grafiche più spettacolari | + Higgsfield |
 | anche una pagina 3D interattiva | + Machine |
 
@@ -523,6 +529,12 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
   ```bash
   claude plugin marketplace add Leonxlnx/earshot
   claude plugin install earshot@earshot
+  ```
+
+- **[ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)** (consigliata): 41 strumenti sopra FFmpeg in locale, senza cloud; legge le riprese vere (fps variabili, rotazione), le stabilizza e le taglia, e controlla ogni file di consegna contro le specifiche della piattaforma (PASS/WARN/FAIL su formato, durata, loudness, peso). *Quando:* riprese vere, e fase 9 prima della consegna. Serve FFmpeg 6.1+.
+
+  ```bash
+  npx ffmpeg-skill
   ```
 
 - **[Real SFX](https://github.com/Clipwing/skills/tree/main/skills/real-sfx)** (consigliata): effetti sonori da registrazioni vere della tua libreria, sul fotogramma esatto. *Quando:* fase 5, se Openverse SFX non ha il suono giusto.
