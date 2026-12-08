@@ -267,9 +267,10 @@ System: macOS on Apple Silicon (tested on M1 Pro). Python 3 ships with macOS. Ev
   ```
   Then in FreeCAD: workbench **MCP Addon** → **Start RPC Server**. Needs [uv](https://docs.astral.sh/uv/).
 
-- **[SolidCraft](https://solidcraft.io)**: parametric CAD with a command line and an MCP. Without text-to-cad the skill uses it on its own to turn a STEP into a GLB (parts, names and colours kept); with the MCP it also opens IGES, FreeCAD and Rhino `.3dm` files. *When:* you have a STEP and no text-to-cad, or a `.3dm`. Download the app from solidcraft.io, then:
+- **[SolidCraft](https://solidcraft.io)**: free, open-source parametric CAD with a command line and an MCP. Without text-to-cad the skill uses it on its own to turn a STEP into a GLB (parts, names and colours kept); with the MCP it also opens IGES, FreeCAD and Rhino `.3dm` files. *When:* you have a STEP and no text-to-cad, or a `.3dm`. Install it with Homebrew or [download it from solidcraft.io](https://solidcraft.io/download/) (macOS, Windows, Linux), then:
 
   ```bash
+  brew install --cask tangency-labs/tap/solidcraft
   claude mcp add -s user solidcraft -- /Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli mcp --allow-path ~/Projects
   ```
   `--allow-path` is the folder where your projects live: the MCP reads and writes only there.
@@ -567,9 +568,10 @@ Sistema: macOS con Apple Silicon (provato su M1 Pro). Python 3 è già incluso i
   ```
   Poi in FreeCAD: banco di lavoro **MCP Addon** → **Start RPC Server**. Serve [uv](https://docs.astral.sh/uv/).
 
-- **[SolidCraft](https://solidcraft.io)**: CAD parametrico con riga di comando e MCP. Senza text-to-cad la skill lo usa da sola per trasformare lo STEP in GLB (con parti, nomi e colori); con l'MCP apre anche IGES, file FreeCAD e Rhino `.3dm`. *Quando:* hai uno STEP e non hai text-to-cad, o un `.3dm`. Scarica l'app da solidcraft.io, poi:
+- **[SolidCraft](https://solidcraft.io)**: CAD parametrico gratuito e open source, con riga di comando e MCP. Senza text-to-cad la skill lo usa da sola per trasformare lo STEP in GLB (con parti, nomi e colori); con l'MCP apre anche IGES, file FreeCAD e Rhino `.3dm`. *Quando:* hai uno STEP e non hai text-to-cad, o un `.3dm`. Installala con Homebrew o [scaricala da solidcraft.io](https://solidcraft.io/download/) (macOS, Windows, Linux), poi:
 
   ```bash
+  brew install --cask tangency-labs/tap/solidcraft
   claude mcp add -s user solidcraft -- /Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli mcp --allow-path ~/Progetti
   ```
   `--allow-path` è la cartella dei tuoi progetti: l'MCP legge e scrive solo lì.
